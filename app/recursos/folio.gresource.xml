@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/io/github/anidroid1184/Folio">
+    <file preprocess="xml-stripblanks">icons/scalable/actions/folio-resaltar-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/folio-nota-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/folio-libro-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/folio-cursor-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/folio-texto-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/folio-imagen-symbolic.svg</file>
+    <file>icons/scalable/apps/io.github.anidroid1184.Folio.svg</file>
+  </gresource>
+</gresources>

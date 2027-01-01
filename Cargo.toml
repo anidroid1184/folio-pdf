@@ -1,0 +1,11 @@
+[workspace]
+members = ["motor", "app"]
+resolver = "2"
+
+[profile.release]
+lto = "thin"
+strip = true
+
+# PDF y capturas se sienten lentos sin optimizar las dependencias.
+[profile.dev.package."*"]
+opt-level = 2

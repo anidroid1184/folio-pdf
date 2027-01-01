@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.anidroid1184.Folio</id>
+  <name>Folio</name>
+  <summary>Lee, edita y organiza PDF y EPUB</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="io.github.anidroid1184"><name>anidroid1184</name></developer>
+  <description>
+    <p>Folio reúne en una sola ventana un lector cómodo, un editor de PDF y una biblioteca para todos tus documentos.</p>
+  </description>
+  <launchable type="desktop-id">io.github.anidroid1184.Folio.desktop</launchable>
+  <url type="homepage">https://github.com/anidroid1184/folio-pdf</url>
+  <content_rating type="oars-1.1"/>
+  <releases><release version="0.1.0" date="2027-01-01"/></releases>
+</component>

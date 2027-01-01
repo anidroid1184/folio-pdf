@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+# WebKit aísla los EPUB con espacios de usuario, que Ubuntu 24.04 solo permite con un perfil.
+if [ "$1" = configure ] && command -v aa-enabled >/dev/null && aa-enabled --quiet 2>/dev/null; then
+  apparmor_parser -r -T -W /etc/apparmor.d/folio-pdf || true
+fi

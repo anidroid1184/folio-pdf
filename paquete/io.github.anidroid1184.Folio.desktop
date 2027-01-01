@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Folio
+GenericName=PDF and EPUB reader and editor
+GenericName[es]=Lector y editor de PDF y EPUB
+Comment=Read, edit, sign and organize PDF and EPUB files
+Comment[es]=Lee, edita, firma y organiza PDF y EPUB
+Exec=folio-pdf %F
+Icon=io.github.anidroid1184.Folio
+Terminal=false
+StartupNotify=true
+Categories=Office;Viewer;
+Keywords=pdf;epub;ocr;firma;convertir;biblioteca;sign;reader;
+MimeType=application/pdf;application/epub+zip;

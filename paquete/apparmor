@@ -1,0 +1,8 @@
+# Da permiso de usar espacios de usuario, que WebKit necesita para aislar los EPUB.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile folio-pdf /usr/bin/folio-pdf flags=(unconfined) {
+  userns,
+  include if exists <local/folio-pdf>
+}

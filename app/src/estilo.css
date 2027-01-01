@@ -1,0 +1,57 @@
+@define-color accent_bg_color #2f5bd8;
+@define-color accent_color #2f5bd8;
+@define-color accent_fg_color #ffffff;
+
+/* Lectura */
+.mesa, lienzo { background: #e4e6ea; }
+.oscuro .mesa, .oscuro lienzo { background: #141518; }
+.sepia.mesa, .sepia lienzo { background: #ddd2bd; }
+.noche.mesa, .noche lienzo { background: #111214; }
+
+.pildora {
+  background: alpha(@popover_bg_color, 0.97);
+  border-radius: 99px; padding: 5px 8px; margin: 0 0 16px 0;
+  box-shadow: 0 1px 2px rgba(0,0,0,.14), 0 8px 26px rgba(0,0,0,.18);
+}
+.pildora button { min-height: 30px; min-width: 30px; padding: 0 6px; border-radius: 99px; }
+.pildora entry { min-height: 28px; border-radius: 99px; padding: 0 8px; }
+.pildora label, .pildora entry { font-feature-settings: "tnum"; }
+
+entry.escribir {
+  background: #fff; color: #14181f; border-radius: 3px; padding: 0 2px; min-height: 0;
+  box-shadow: 0 0 0 2px @accent_bg_color, 0 6px 18px rgba(0,0,0,.2); caret-color: @accent_bg_color;
+}
+entry.escribir > text { min-height: 0; }
+entry.escribir > text > selection { background: #cddafb; color: #14181f; }
+
+.modos button { padding-left: 16px; padding-right: 16px; font-weight: 600; }
+.herramientas { padding: 6px 12px; border-top: 1px solid alpha(@borders, .6); }
+.herramientas button.flat, .herramientas togglebutton { padding: 4px 10px; }
+.color { min-width: 20px; min-height: 20px; padding: 0; border-radius: 99px; border: 2px solid alpha(currentColor, .15); }
+.color:checked { border-color: currentColor; }
+
+.miniatura { border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 3px 10px rgba(0,0,0,.12); background: white; }
+.minis > row { padding: 10px 0 6px; border-radius: 10px; }
+.num { font-size: .82em; opacity: .65; font-feature-settings: "tnum"; }
+
+/* Biblioteca */
+.estante { background: @view_bg_color; }
+.cuadricula { background: transparent; padding: 8px 20px 40px; }
+.cuadricula > child { border-radius: 14px; padding: 12px; background: transparent; }
+.cuadricula > child:hover { background: alpha(currentColor, .05); }
+.cuadricula > child:selected { background: alpha(@accent_bg_color, .16); }
+.portada { border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.25), 0 8px 20px rgba(0,0,0,.16); background: white; }
+.hecha { padding: 14px; color: white; font-weight: 700; }
+.t-pdf { background: linear-gradient(160deg, #b23b4b, #7d2231); }
+.t-epub { background: linear-gradient(160deg, #2c7a6b, #17493f); }
+.t-oficina { background: linear-gradient(160deg, #3565c9, #1e3c83); }
+.sello { font-size: .72em; font-weight: 800; letter-spacing: .5px; padding: 2px 7px; border-radius: 99px; background: rgba(15,18,26,.78); color: white; }
+.ficha-titulo { font-weight: 600; }
+.seguir { border-radius: 16px; padding: 12px; background: alpha(currentColor, .045); }
+.seguir:hover { background: alpha(currentColor, .085); }
+progressbar.fina > trough, progressbar.fina > trough > progress { min-height: 4px; border-radius: 9px; }
+.cita { padding: 12px 14px; }
+.grande { font-size: 1.7em; font-weight: 800; letter-spacing: -.4px; }
+.firma { background: white; border-radius: 10px; }
+.papel-firma { background: white; border-radius: 12px; border: 1px solid alpha(black, .12); }
+toast { margin-bottom: 76px; }

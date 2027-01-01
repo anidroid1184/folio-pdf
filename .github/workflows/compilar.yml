@@ -1,0 +1,42 @@
+name: Compilar
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: "${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  ubuntu:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bibliotecas de Ubuntu
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq libgtk-4-dev libadwaita-1-dev libwebkitgtk-6.0-dev libgtk-4-bin libglib2.0-dev-bin tesseract-ocr tesseract-ocr-spa tesseract-ocr-eng libreoffice-writer-nogui xvfb
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: cargo-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+          restore-keys: cargo-${{ hashFiles('Cargo.lock') }}-
+      - run: ./preparar.sh
+      - run: cargo test --release --locked
+      - run: ./empaquetar.sh
+      - name: Comprobar que instala y abre
+        run: |
+          sudo apt-get install -y ./dist/folio-pdf_amd64.deb
+          timeout 15 xvfb-run -a dbus-run-session -- folio-pdf motor/tests/datos/carta.pdf || [ $? -eq 124 ]
+      - name: Publicar en la rama descargas
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          cd dist && sha256sum folio-pdf_amd64.deb > folio-pdf_amd64.deb.sha256
+          printf '# Descargas de Folio\n\nEsta rama la escribe GitHub en cada cambio de main. Las instrucciones están en el README de main.\n' > README.md
+          git init -q -b descargas
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add folio-pdf_amd64.deb folio-pdf_amd64.deb.sha256 README.md
+          git commit -qm "Folio $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" descargas
