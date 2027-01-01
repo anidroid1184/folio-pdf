@@ -1,187 +1,221 @@
 # Folio
 
-**Un lugar para leer, corregir, firmar y organizar todos tus PDF y EPUB en Ubuntu.** Hecho en Rust, sin suscripción, sin cuenta y sin subir tus documentos a ninguna parte.
+**One place to read, fix, sign and organize your PDF and EPUB files on Ubuntu.** Written in Rust. No subscription, no account, and your documents never leave your computer.
 
-![Editar un título directamente sobre la página](docs/editar.png)
+![Editing a title right on the page](docs/editar.png)
 
-- [Por qué existe](#por-qué-existe)
-- [Instalar](#instalar)
-- [Qué hace](#qué-hace)
-- [Atajos](#atajos)
-- [Clonar, compilar y repetir el proyecto](#clonar-compilar-y-repetir-el-proyecto)
-- [Cómo está hecho](#cómo-está-hecho)
-- [Límites conocidos](#límites-conocidos)
-- [Planes](#planes)
+- [Why it exists](#why-it-exists)
+- [Install](#install)
+- [Web demo](#web-demo)
+- [What it does](#what-it-does)
+- [Keyboard shortcuts](#keyboard-shortcuts)
+- [Clone, build and reproduce](#clone-build-and-reproduce)
+- [How it works](#how-it-works)
+- [Known limits](#known-limits)
+- [Roadmap](#roadmap)
+- [Versions and contributing](#versions-and-contributing)
 
-## Por qué existe
+## Why it exists
 
-En Ubuntu es fácil *ver* un PDF, pero para corregir una palabra, mover una imagen, poner una firma o leer un escaneado hay que saltar entre varios programas, pagar una suscripción o subir documentos privados a una página web. Folio junta ese trabajo en una sola ventana, rápida, que funciona sin internet.
+*Viewing* a PDF on Ubuntu is easy. Fixing a word, moving an image, adding a signature or reading a scan means jumping between programs, paying a subscription or uploading private documents to a website. Folio puts that work in a single fast window that works offline.
 
-## Instalar
+The interface is in Spanish for now. An English version is on the [roadmap](#roadmap).
 
-Necesitas **Ubuntu 24.04 o más nuevo**, en un computador de 64 bits (x86_64).
+## Install
+
+You need **Ubuntu 24.04 or newer** on a 64-bit computer (x86_64).
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/anidroid1184/folio-pdf/main/instalar.sh | sh
 ```
 
-El instalador baja un paquete `.deb` de unos 8 MB, comprueba que llegó completo y lo instala con `apt`, que pide tu contraseña. El mismo comando sirve para actualizar.
+The installer downloads a `.deb` of about 8 MB, verifies its checksum and installs it with `apt`, which asks for your password. Run the same command to update.
 
-Después búscalo como **Folio** en tus aplicaciones, o desde la terminal:
+Then look for **Folio** in your applications, or open a file from the terminal:
 
 ```sh
-folio-pdf documento.pdf
+folio-pdf document.pdf
 ```
 
-Para quitarlo: `sudo apt remove folio-pdf`. Tus documentos no se tocan.
+To remove it, run `sudo apt remove folio-pdf`. Your documents stay untouched.
 
-Para abrir Word, Excel o PowerPoint hace falta LibreOffice (`sudo apt install libreoffice`). Muchos Ubuntu ya lo traen.
+Opening Word, Excel or PowerPoint files needs LibreOffice (`sudo apt install libreoffice`). Many Ubuntu installs already have it.
 
-## Qué hace
+## Web demo
 
-### Biblioteca
+[`demo/`](demo) is a smaller version of Folio that runs in any browser, phones included. It uses the same PDFium version, so the changes you make are real and you can download the result. Files are processed on your device.
 
-Elige tus carpetas y Folio muestra las portadas, recuerda en qué página vas y separa lo que estás leyendo, lo que no has abierto, los escaneados sin texto y los archivos repetidos. Con clic derecho puedes marcar favoritos, poner etiquetas, cambiar el nombre, mover o enviar a la papelera. Los archivos se quedan donde están.
+<img src="docs/demo.png" alt="The web demo on a phone: fixing a title, typing a signature and highlighting a line" width="840">
 
-![Biblioteca con las portadas de los documentos](docs/biblioteca.png)
+| | Web demo | Ubuntu app |
+| --- | :---: | :---: |
+| Fix, move, add and delete text | ✓ | ✓ |
+| Signatures and images | ✓ | ✓ |
+| Highlight and search | ✓ | ✓ |
+| Rotate, reorder, delete and add pages | ✓ | ✓ |
+| Paper, sepia and night backgrounds | ✓ | ✓ |
+| Library, EPUB and Word files | | ✓ |
+| OCR, conversion, forms, notes, drawing, flattening | | ✓ |
 
-La búsqueda también entra **dentro** de los documentos y te lleva a la página exacta.
+Run it locally from the root of the repository:
 
-![Resultados de buscar una palabra dentro de todos los documentos](docs/buscar.png)
+```sh
+python3 -m http.server 8000    # then open http://localhost:8000/demo/
+```
 
-### Leer
+## What it does
 
-Índice y miniaturas al lado, una o dos páginas, búsqueda, notas, resaltado y tres fondos: papel, sepia y noche. El modo noche cambia la luz de la página pero conserva los colores.
+### Library
 
-![Lectura de noche con el índice al lado](docs/noche.png)
+Pick your folders and Folio shows the covers, remembers your page and separates what you are reading, what you have not opened, scans without text and duplicate files. Right-click to mark favorites, add tags, rename, move or send to the trash. Files stay where they are.
 
-Los EPUB se leen con la letra, el tamaño, el ancho y el fondo que prefieras.
+![Library with document covers](docs/biblioteca.png)
 
-![Un EPUB en fondo sepia con las opciones de letra](docs/epub.png)
+Search also looks **inside** your documents and takes you to the exact page.
 
-### Editar
+![Results for a word found inside all documents](docs/buscar.png)
 
-- **Textos:** doble clic sobre un renglón y escribes ahí mismo. Folio usa la letra original del documento; si esa letra no trae los caracteres que necesitas, usa la más parecida y te avisa. También cambias tamaño, color y estilo, o agregas texto nuevo.
-- **Imágenes:** arrastrar, cambiar el tamaño, girar, reemplazar, guardar aparte o agregar nuevas.
-- **Marcas:** resaltar, subrayar, tachar, dibujar a mano y dejar notas.
-- Todo se puede deshacer, y nada cambia en tu archivo hasta que guardas.
+### Read
 
-### Firmar y llenar formularios
+Outline and thumbnails on the side, one or two pages, search, notes, highlights and three backgrounds: paper, sepia and night. Night mode changes the light of the page but keeps its colors.
 
-Dibuja tu firma, escríbela con letra manuscrita o usa una foto de tu firma en papel (Folio le quita el fondo). Queda guardada en tu computador para la próxima vez.
+![Reading at night with the outline on the side](docs/noche.png)
 
-![Formulario lleno y firmado](docs/firma.png)
+EPUB books open with the font, size, width and background you prefer.
 
-### Organizar páginas
+![An EPUB on a sepia background with the font options](docs/epub.png)
 
-Arrastra para cambiar el orden, gira, borra, extrae a otro PDF, inserta páginas de otro documento o une varios archivos.
+### Edit
 
-![Miniaturas de las páginas para ordenarlas](docs/paginas.png)
+- **Text:** double-click a line and type right there. Folio uses the document's own font. If that font lacks the characters you need, Folio uses the closest one and tells you. You can also change size, color and style, or add new text.
+- **Images:** drag, resize, rotate, replace, save or add new ones.
+- **Marks:** highlight, underline, strike through, draw freehand and leave notes.
+- Everything can be undone, and your file does not change until you save.
 
-### Convertir, reconocer texto y aplanar
+### Sign and fill in forms
 
-![Formatos a los que se puede convertir](docs/convertir.png)
+Draw your signature, type it in a handwritten font or use a photo of your signature on paper (Folio removes the background). It stays on your computer for next time.
 
-| De | A |
+![A form, filled in and signed](docs/firma.png)
+
+### Organize pages
+
+Drag to reorder, rotate, delete, extract to another PDF, insert pages from another document or merge several files.
+
+![Page thumbnails ready to be sorted](docs/paginas.png)
+
+### Convert, recognize text and flatten
+
+![Formats available for conversion](docs/convertir.png)
+
+| From | To |
 | --- | --- |
-| PDF | Word, EPUB, texto, Markdown, página web, PNG, JPG |
-| EPUB | PDF, Word, texto, Markdown, página web |
-| Word, Excel, PowerPoint, OpenDocument | PDF (con LibreOffice) |
-| Imágenes | PDF |
+| PDF | Word, EPUB, text, Markdown, web page, PNG, JPG |
+| EPUB | PDF, Word, text, Markdown, web page |
+| Word, Excel, PowerPoint, OpenDocument | PDF (through LibreOffice) |
+| Images | PDF |
 
-- **OCR:** reconoce el texto de páginas escaneadas, en español e inglés, y lo deja invisible encima. La página se ve igual, pero ya puedes buscar y copiar.
-- **Aplanar:** deja notas, marcas y formularios fijos en la página para que nadie los cambie por accidente.
+- **OCR** recognizes text in scanned pages, in Spanish and English, and places it invisibly on top. The page looks the same, but now you can search and copy.
+- **Flatten** fixes notes, marks and forms to the page so nobody changes them by accident.
 
-## Atajos
+## Keyboard shortcuts
 
-| Tecla | Hace |
+| Key | Action |
 | --- | --- |
-| `Ctrl+O` / `Ctrl+W` | Abrir / cerrar documento |
-| `Ctrl+L` | Ir a la biblioteca |
-| `Ctrl+F`, `F3` | Buscar, siguiente resultado |
-| `Ctrl+S` / `Ctrl+Mayús+S` | Guardar / guardar como |
-| `Ctrl+Z` / `Ctrl+Mayús+Z` | Deshacer / rehacer |
-| `Ctrl++`, `Ctrl+-`, `Ctrl+0` | Acercar, alejar, tamaño real |
-| `F9` / `F11` | Panel lateral / pantalla completa |
-| `Supr` | Borrar lo elegido |
+| `Ctrl+O` / `Ctrl+W` | Open / close document |
+| `Ctrl+L` | Go to the library |
+| `Ctrl+F`, `F3` | Search, next result |
+| `Ctrl+S` / `Ctrl+Shift+S` | Save / save as |
+| `Ctrl+Z` / `Ctrl+Shift+Z` | Undo / redo |
+| `Ctrl++`, `Ctrl+-`, `Ctrl+0` | Zoom in, zoom out, actual size |
+| `F9` / `F11` | Side panel / full screen |
+| `Delete` | Delete the selection |
 
-## Clonar, compilar y repetir el proyecto
+## Clone, build and reproduce
 
-1. Bibliotecas del sistema, en Ubuntu 24.04 o más nuevo:
+1. System libraries, on Ubuntu 24.04 or newer:
 
    ```sh
    sudo apt install build-essential curl git libgtk-4-dev libadwaita-1-dev libwebkitgtk-6.0-dev \
      tesseract-ocr tesseract-ocr-spa tesseract-ocr-eng libreoffice-writer
    ```
 
-2. [Rust](https://rustup.rs) estable.
+2. Stable [Rust](https://rustup.rs).
 
-3. El proyecto:
+3. The project:
 
    ```sh
    git clone https://github.com/anidroid1184/folio-pdf
    cd folio-pdf
-   ./preparar.sh          # baja PDFium, siempre la misma versión, y comprueba su suma
-   cargo run --release    # compila y abre Folio
+   ./preparar.sh          # downloads a pinned PDFium build and verifies its checksum
+   cargo run --release    # builds and opens Folio
    ```
 
-Otros comandos:
+Other commands:
 
 ```sh
-cargo test                # pruebas del motor con PDF reales
-./empaquetar.sh           # arma dist/folio-pdf_amd64.deb
-cargo run -p motor --example convertir -- entrada.pdf salida.docx
-python3 motor/tests/crear_datos.py    # vuelve a crear los PDF de prueba
+cargo test                # engine tests against real PDF files
+./empaquetar.sh           # builds dist/folio-pdf_amd64.deb
+cargo run -p motor --example convertir -- input.pdf output.docx
+python3 motor/tests/crear_datos.py    # regenerates the test PDFs
 ```
 
-Si abres un EPUB desde `cargo run` y la página no carga, es porque Ubuntu 24.04 solo deja aislar páginas a programas con permiso. El `.deb` instala ese permiso, así que prueba los EPUB con el paquete.
+If an EPUB does not load under `cargo run`, that is because Ubuntu 24.04 only lets authorized programs sandbox web content. The `.deb` installs that permission, so test EPUB files with the package.
 
-Cada cambio en `main` corre las pruebas, arma el paquete, lo instala en un Ubuntu limpio y lo publica en la rama [`descargas`](https://github.com/anidroid1184/folio-pdf/tree/descargas).
+Every push to `main` runs the tests, builds the package, installs it on a clean Ubuntu and publishes it to the [`descargas`](https://github.com/anidroid1184/folio-pdf/tree/descargas) branch.
 
-## Cómo está hecho
+## How it works
+
+Code, comments and file names are in Spanish.
 
 ```
-motor/   Todo lo que sabe de documentos, sin ventana. Se puede usar en otros programas.
-  ffi.rs          puente mínimo con PDFium
-  pdf.rs          abrir, dibujar, leer texto, buscar, guardar
-  editar.rs       textos, imágenes, marcas, páginas, formularios, firmas, aplanar
+motor/   Everything about documents, with no UI. Other programs can use it.
+  ffi.rs          minimal bridge to PDFium
+  pdf.rs          open, render, read text, search, save
+  editar.rs       text, images, marks, pages, forms, signatures, flattening
   ocr.rs          Tesseract
-  epub.rs         leer EPUB
-  convertir.rs    Word, EPUB, HTML, Markdown, texto, imágenes
-  biblioteca.rs   SQLite con búsqueda de texto completo
-app/     La ventana, con GTK 4 y libadwaita
-  lienzo.rs       dibuja las páginas y recibe clics y arrastres
-  obrero.rs       hilo único que usa PDFium, con prioridad para lo que se ve
-paquete/ Archivos del .deb
+  epub.rs         EPUB reading
+  convertir.rs    Word, EPUB, HTML, Markdown, text, images
+  biblioteca.rs   SQLite with full text search
+app/     The window, built with GTK 4 and libadwaita
+  lienzo.rs       draws the pages and handles clicks and drags
+  obrero.rs       the only thread that uses PDFium; visible pages go first
+demo/    Web version: PDFium compiled to WebAssembly and plain JavaScript, no build step
+paquete/ Files that go into the .deb
 ```
 
-Decisiones que explican el resto:
+The decisions behind it:
 
-- **PDFium**, el motor de PDF de Chrome, porque permite editar los objetos de una página y su licencia es abierta y permisiva.
-- **GTK 4 y libadwaita**, lo mismo que usa el escritorio de Ubuntu: se ve como parte del sistema y el paquete pesa poco.
-- **Solo se dibuja lo que se ve.** Abrir un documento largo cuesta casi lo mismo que uno corto.
-- **Guardar es seguro:** se escribe un archivo nuevo completo y al final se cambia por el anterior. Un corte de luz no daña el original.
-- **Privacidad:** Folio no se conecta a internet. Los EPUB se abren sin permitirles código ni conexiones. El índice vive en `~/.local/share/folio-pdf`.
+- **PDFium**, Chrome's PDF engine, because it can edit the objects on a page and has a permissive license.
+- **GTK 4 and libadwaita**, the same toolkit as the Ubuntu desktop: it looks native and keeps the package small.
+- **Only what you see is rendered,** so a long document opens about as fast as a short one.
+- **Saving is safe:** a complete new file is written first and then replaces the old one. A power cut does not damage the original.
+- **Privacy:** Folio does not connect to the internet. EPUB files open without scripts or network access. The index lives in `~/.local/share/folio-pdf`.
 
-## Límites conocidos
+## Known limits
 
-- El texto se corrige por renglón. Si escribes mucho más, el párrafo no se vuelve a acomodar solo; «Encajar» ajusta el renglón al espacio que tenía.
-- La firma es visual, como en papel. No es una firma digital con certificado.
-- Al convertir a Word se conservan títulos, párrafos, negritas e imágenes, pero no columnas ni diseños complejos.
-- Tapar o borrar un texto no garantiza eliminar toda su información del archivo: no lo uses todavía para censurar datos delicados.
-- Solo hay paquete para x86_64.
+- Text is edited line by line. If you write much more, the paragraph does not reflow. "Encajar" (fit) squeezes the line into its original space.
+- The signature is visual, like on paper. It is not a certificate-based digital signature.
+- Word conversion keeps headings, paragraphs, bold text and images, but not columns or complex layouts.
+- Covering or deleting text does not guarantee that all its information is gone from the file. Do not use Folio to redact sensitive data yet.
+- There is only an x86_64 package.
 
-## Planes
+## Roadmap
 
-- [ ] Trabajar más el diseño: bienvenida, iconos propios y animaciones al cambiar de modo.
-- [ ] Editar párrafos completos, con los renglones acomodándose solos.
-- [ ] Firma digital con certificado (.p12).
-- [ ] Censura real de información y compresión de PDF pesados.
-- [ ] Comparar dos versiones de un documento.
-- [ ] Notas y resaltados en EPUB.
-- [ ] Conversión a Word que respete columnas y tablas.
-- [ ] Paquete para ARM y publicación en Flathub.
+- [ ] More design work: welcome screen, custom icons and transitions between modes.
+- [ ] Interface in English.
+- [ ] Edit whole paragraphs, with lines that reflow.
+- [ ] Certificate-based digital signatures (.p12).
+- [ ] Real redaction and compression of heavy PDFs.
+- [ ] Compare two versions of a document.
+- [ ] Notes and highlights in EPUB.
+- [ ] Word conversion that respects columns and tables.
+- [ ] ARM package and Flathub release.
 
-## Licencia
+## Versions and contributing
 
-[MIT](LICENSE). Folio incluye [PDFium](https://pdfium.googlesource.com/pdfium/) (BSD y Apache 2.0, compilado por [pdfium-binaries](https://github.com/bblanchon/pdfium-binaries)) y las letras [Liberation](https://github.com/liberationfonts/liberation-fonts) y [Caveat](https://github.com/googlefonts/caveat) (SIL OFL). Los documentos de las capturas son inventados.
+Versions follow [Semantic Versioning](https://semver.org/), and [CHANGELOG.md](CHANGELOG.md) lists what changed in each one. Each feature or fix goes in its own commit, with a [Conventional Commits](https://www.conventionalcommits.org/) message such as `feat(demo): ...` or `fix(engine): ...`. Run `cargo test` before you push.
+
+## License
+
+[MIT](LICENSE). Folio includes [PDFium](https://pdfium.googlesource.com/pdfium/) (BSD and Apache 2.0, built by [pdfium-binaries](https://github.com/bblanchon/pdfium-binaries)) and the [Liberation](https://github.com/liberationfonts/liberation-fonts) and [Caveat](https://github.com/googlefonts/caveat) fonts (SIL OFL). The documents in the screenshots are fictional.
