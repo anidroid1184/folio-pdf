@@ -9,13 +9,13 @@ jobs:
   ubuntu:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Bibliotecas de Ubuntu
         run: |
           sudo apt-get update -q
           sudo apt-get install -yq libgtk-4-dev libadwaita-1-dev libwebkitgtk-6.0-dev libgtk-4-bin libglib2.0-dev-bin tesseract-ocr tesseract-ocr-spa tesseract-ocr-eng libreoffice-writer-nogui xvfb
       - run: rustup toolchain install stable --profile minimal && rustup default stable
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: |
             ~/.cargo/registry
