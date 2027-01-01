@@ -214,6 +214,8 @@ The decisions behind it:
 
 ## Versions and contributing
 
+Every change goes through a pull request with automatic checks: commit messages, versions, secrets, vulnerable packages and code analysis. [CONTRIBUTING.md](CONTRIBUTING.md) explains the rules and [SECURITY.md](SECURITY.md) how to report a vulnerability.
+
 Versions follow [Semantic Versioning](https://semver.org/), and [CHANGELOG.md](CHANGELOG.md) lists what changed in each one. Each feature or fix goes in its own commit, with a [Conventional Commits](https://www.conventionalcommits.org/) message such as `feat(demo): ...` or `fix(engine): ...`. Run `cargo test` before you push.
 
 ## License

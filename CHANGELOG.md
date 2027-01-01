@@ -2,6 +2,12 @@
 
 All notable changes to Folio are written here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Security
+
+- Automatic checks on every change: commit messages, versions, secrets, packages with known vulnerabilities and code analysis.
+
 ## [0.2.0] - 2027-01-01
 
 ### Added
@@ -27,5 +33,6 @@ All notable changes to Folio are written here. The format follows [Keep a Change
 - OCR in Spanish and English, and conversion to Word, EPUB, text, Markdown, HTML, PNG and JPG.
 - `.deb` package and one-line installer, built and tested on every push.
 
+[Unreleased]: https://github.com/anidroid1184/folio-pdf/compare/v0.2.0...HEAD
 [0.2.0]: https://github.com/anidroid1184/folio-pdf/commits/main
 [0.1.0]: https://github.com/anidroid1184/folio-pdf/commit/e49d731
