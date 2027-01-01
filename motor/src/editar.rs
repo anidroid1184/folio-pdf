@@ -533,6 +533,7 @@ impl Documento {
             for k in 0..unsafe { (a.FPDFText_CountChars)(t.t) } {
                 let o = unsafe { (a.FPDFText_GetTextObject)(t.t, k) };
                 let c = char::from_u32(unsafe { (a.FPDFText_GetUnicode)(t.t, k) }).unwrap_or('?');
+                let c = if matches!(c, '\u{fffe}' | '\u{2}') { '-' } else { c }; // guion de corte, como en `letra`
                 if nuevos.contains(&o) && !c.is_whitespace() {
                     leido.entry(o).or_default().push(c);
                 }
